@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Chile Web Desing ChatBots — SaaS Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   CHILE WEB DESING CHATBOTS — DESIGN SYSTEM PREMIUM
+   ========================================================= */
+:root{
+  --bg:#0a0b14;
+  --bg-2:#0f1120;
+  --surface:#141627;
+  --surface-2:#1a1d33;
+  --surface-3:#222648;
+  --border:#262a4a;
+  --border-2:#2f3460;
+  --text:#eef0ff;
+  --text-2:#b6bbe0;
+  --text-3:#7a7fa8;
+  --primary:#6366f1;
+  --primary-2:#8b5cf6;
+  --primary-3:#a78bfa;
+  --accent:#22d3ee;
+  --success:#10b981;
+  --warning:#f59e0b;
+  --danger:#ef4444;
+  --gradient: linear-gradient(135deg,#6366f1 0%,#8b5cf6 50%,#ec4899 100%);
+  --gradient-2: linear-gradient(135deg,#22d3ee 0%,#6366f1 100%);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.3);
+  --shadow: 0 4px 20px rgba(0,0,0,.35);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,.5);
+  --shadow-glow: 0 0 40px rgba(99,102,241,.35);
+  --radius: 14px;
+  --radius-sm: 8px;
+  --radius-lg: 20px;
+  --font: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+[data-theme="light"]{
+  --bg:#f6f7fb;
+  --bg-2:#ffffff;
+  --surface:#ffffff;
+  --surface-2:#f1f3f9;
+  --surface-3:#e6e9f4;
+  --border:#e2e6f1;
+  --border-2:#d0d5e6;
+  --text:#0f1430;
+  --text-2:#454a73;
+  --text-3:#7a80a4;
+  --shadow: 0 4px 20px rgba(15,20,48,.08);
+  --shadow-lg: 0 20px 60px rgba(15,20,48,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:var(--font);
+  background:var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  font-feature-settings:'cv11','ss01','ss03';
+  letter-spacing:-0.01em;
+  line-height:1.5;
+}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:700;letter-spacing:-0.02em;line-height:1.2}
+h1{font-size:2rem}h2{font-size:1.5rem}h3{font-size:1.15rem}h4{font-size:1rem}
+button,input,select,textarea{font-family:inherit;font-size:14px;color:inherit}
+a{color:inherit;text-decoration:none}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:var(--surface-3);border-radius:8px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ========== AUTH SCREEN ========== */
+.auth-wrap{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(99,102,241,.25), transparent 60%),
+    radial-gradient(900px 500px at 110% 110%, rgba(236,72,153,.18), transparent 60%),
+    var(--bg);
+  position:relative;overflow:hidden;
+}
+.auth-wrap::before{
+  content:"";position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(99,102,241,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99,102,241,.06) 1px, transparent 1px);
+  background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at center, black 30%, transparent 70%);
+  pointer-events:none;
+}
+.auth-card{
+  position:relative;z-index:1;
+  width:100%;max-width:440px;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:40px;box-shadow:var(--shadow-lg);
+  backdrop-filter:blur(20px);
+}
+.auth-brand{display:flex;align-items:center;gap:12px;margin-bottom:32px}
+.auth-logo{
+  width:44px;height:44px;border-radius:12px;background:var(--gradient);
+  display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;
+  box-shadow:var(--shadow-glow);font-family:var(--font-display);
+}
+.auth-brand-text{font-family:var(--font-display);font-weight:700;font-size:1.1rem}
+.auth-brand-text small{display:block;font-size:.7rem;color:var(--text-3);font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+.auth-title{font-size:1.5rem;margin-bottom:6px}
+.auth-sub{color:var(--text-2);margin-bottom:24px;font-size:.9rem}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:.8rem;font-weight:600;color:var(--text-2);margin-bottom:6px}
+.input{
+  width:100%;padding:11px 14px;background:var(--bg-2);border:1px solid var(--border);
+  border-radius:var(--radius-sm);color:var(--text);transition:all .15s;
+}
+.input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(99,102,241,.15)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 18px;border:none;border-radius:var(--radius-sm);
+  font-weight:600;cursor:pointer;transition:all .15s;background:var(--surface-2);color:var(--text);
+}
+.btn:hover{background:var(--surface-3)}
+.btn-primary{background:var(--gradient);color:#fff;box-shadow:0 4px 14px rgba(99,102,241,.4)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(99,102,241,.55)}
+.btn-block{width:100%}
+.btn-ghost{background:transparent}
+.btn-danger{background:rgba(239,68,68,.12);color:var(--danger)}
+.btn-danger:hover{background:rgba(239,68,68,.2)}
+.btn-sm{padding:7px 12px;font-size:12px}
+.auth-tabs{display:flex;gap:4px;background:var(--bg-2);padding:4px;border-radius:10px;margin-bottom:20px}
+.auth-tab{flex:1;padding:9px;text-align:center;border-radius:7px;cursor:pointer;font-weight:600;font-size:.85rem;color:var(--text-2)}
+.auth-tab.active{background:var(--surface-2);color:var(--text);box-shadow:var(--shadow-sm)}
+.alert{padding:11px 14px;border-radius:var(--radius-sm);font-size:.85rem;margin-bottom:14px;display:none}
+.alert.show{display:block}
+.alert-error{background:rgba(239,68,68,.1);color:#fca5a5;border:1px solid rgba(239,68,68,.25)}
+.alert-success{background:rgba(16,185,129,.1);color:#6ee7b7;border:1px solid rgba(16,185,129,.25)}
+
+/* ========== APP LAYOUT ========== */
+.app{display:none;min-height:100vh;grid-template-columns:260px 1fr}
+.app.active{display:grid}
+.sidebar{
+  background:var(--bg-2);border-right:1px solid var(--border);
+  padding:20px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;
+}
+.side-brand{display:flex;align-items:center;gap:10px;padding:6px 8px;margin-bottom:24px}
+.side-brand .auth-logo{width:36px;height:36px;border-radius:10px;font-size:14px}
+.side-brand-text{font-family:var(--font-display);font-weight:700;font-size:.95rem;line-height:1.1}
+.side-brand-text small{display:block;font-size:.65rem;color:var(--text-3);font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+.nav-section{margin-bottom:18px}
+.nav-label{font-size:.7rem;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.08em;padding:0 10px;margin-bottom:6px}
+.nav-item{
+  display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:9px;
+  color:var(--text-2);cursor:pointer;font-weight:500;font-size:.88rem;margin-bottom:2px;
+  transition:all .12s;
+}
+.nav-item:hover{background:var(--surface-2);color:var(--text)}
+.nav-item.active{background:var(--surface-2);color:var(--text);box-shadow:inset 3px 0 0 var(--primary)}
+.nav-item svg{width:17px;height:17px;flex-shrink:0;opacity:.8}
+
+.main{padding:24px 32px;overflow-x:hidden}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;gap:16px;flex-wrap:wrap}
+.topbar-title h1{font-size:1.5rem}
+.topbar-title p{color:var(--text-2);font-size:.88rem;margin-top:2px}
+.topbar-right{display:flex;align-items:center;gap:10px}
+.user-chip{
+  display:flex;align-items:center;gap:10px;padding:6px 12px 6px 6px;
+  background:var(--surface);border:1px solid var(--border);border-radius:999px;
+}
+.user-avatar{
+  width:30px;height:30px;border-radius:50%;background:var(--gradient);
+  display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:12px;
+}
+.user-chip-name{font-size:.82rem;font-weight:600}
+.user-chip-role{font-size:.68rem;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em}
+.icon-btn{
+  width:38px;height:38px;border-radius:10px;background:var(--surface);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-2);
+}
+.icon-btn:hover{color:var(--text);border-color:var(--border-2)}
+
+/* ========== CARDS / GRID ========== */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:24px}
+.stat{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:18px;position:relative;overflow:hidden;
+}
+.stat::after{content:"";position:absolute;top:0;right:0;width:80px;height:80px;background:var(--gradient);opacity:.07;border-radius:50%;transform:translate(30px,-30px)}
+.stat-label{font-size:.75rem;color:var(--text-3);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.stat-value{font-family:var(--font-display);font-size:2rem;font-weight:700;margin-top:6px}
+.stat-meta{font-size:.78rem;color:var(--success);margin-top:4px;font-weight:500}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px;margin-bottom:18px}
+.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:12px;flex-wrap:wrap}
+.card-head h3{font-size:1.05rem}
+.card-head p{color:var(--text-3);font-size:.82rem;margin-top:2px}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+@media(max-width:768px){.grid-2{grid-template-columns:1fr}}
+
+/* ========== TABLE ========== */
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{
+  text-align:left;padding:11px 14px;font-size:.72rem;font-weight:700;
+  color:var(--text-3);text-transform:uppercase;letter-spacing:.06em;
+  border-bottom:1px solid var(--border);background:var(--bg-2);
+}
+.tbl td{padding:13px 14px;border-bottom:1px solid var(--border);font-size:.88rem;vertical-align:middle}
+.tbl tr:hover td{background:var(--surface-2)}
+.tbl-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface)}
+
+.badge{
+  display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;
+  font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;
+}
+.badge-primary{background:rgba(99,102,241,.15);color:var(--primary-3)}
+.badge-success{background:rgba(16,185,129,.15);color:#34d399}
+.badge-warning{background:rgba(245,158,11,.15);color:#fbbf24}
+.badge-danger{background:rgba(239,68,68,.15);color:#f87171}
+.badge-muted{background:var(--surface-2);color:var(--text-3)}
+
+/* ========== FILTERS ========== */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.filters .input{padding:8px 12px;font-size:.85rem;width:auto;min-width:160px}
+.filter-pill{
+  padding:7px 12px;background:var(--surface-2);border:1px solid var(--border);
+  border-radius:999px;font-size:.78rem;cursor:pointer;font-weight:500;
+}
+.filter-pill.active{background:var(--gradient);color:#fff;border-color:transparent}
+
+/* ========== MODAL ========== */
+.modal-bg{
+  position:fixed;inset:0;background:rgba(5,7,20,.7);backdrop-filter:blur(8px);
+  display:none;align-items:center;justify-content:center;z-index:1000;padding:20px;
+}
+.modal-bg.show{display:flex}
+.modal{
+  width:100%;max-width:640px;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:28px;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg);
+}
+.modal.lg{max-width:900px}
+.modal-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px}
+.modal-head h3{font-size:1.2rem}
+.modal-head p{color:var(--text-3);font-size:.85rem;margin-top:3px}
+.close-x{
+  width:32px;height:32px;border-radius:8px;background:var(--surface-2);border:none;
+  cursor:pointer;color:var(--text-2);display:flex;align-items:center;justify-content:center;
+}
+.modal-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}
+
+/* ========== TABS ========== */
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--border);margin-bottom:18px;overflow-x:auto}
+.tab{
+  padding:10px 16px;cursor:pointer;font-weight:600;font-size:.85rem;color:var(--text-3);
+  border-bottom:2px solid transparent;white-space:nowrap;
+}
+.tab.active{color:var(--text);border-bottom-color:var(--primary)}
+
+/* ========== CODE BLOCK ========== */
+.code{
+  background:#06080f;border:1px solid var(--border);border-radius:var(--radius-sm);
+  padding:14px;font-family:var(--font-mono);font-size:.78rem;color:#a5b4fc;
+  white-space:pre-wrap;word-break:break-all;max-height:300px;overflow:auto;
+}
+
+/* ========== CHAT TRACKING ========== */
+.conv-layout{display:grid;grid-template-columns:340px 1fr;gap:16px;height:calc(100vh - 200px);min-height:500px}
+@media(max-width:900px){.conv-layout{grid-template-columns:1fr;height:auto}}
+.conv-list{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  overflow-y:auto;
+}
+.conv-item{
+  padding:14px;border-bottom:1px solid var(--border);cursor:pointer;transition:all .12s;
+}
+.conv-item:hover{background:var(--surface-2)}
+.conv-item.active{background:var(--surface-2);box-shadow:inset 3px 0 0 var(--primary)}
+.conv-item-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.conv-item-title{font-weight:600;font-size:.88rem}
+.conv-item-time{font-size:.7rem;color:var(--text-3)}
+.conv-item-preview{font-size:.78rem;color:var(--text-2);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.conv-detail{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.conv-detail-head{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.conv-msgs{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:75%;padding:10px 14px;border-radius:14px;font-size:.88rem;line-height:1.45}
+.msg-user{align-self:flex-end;background:var(--gradient);color:#fff;border-bottom-right-radius:4px}
+.msg-bot{align-self:flex-start;background:var(--surface-2);border-bottom-left-radius:4px}
+.msg-time{font-size:.65rem;opacity:.7;margin-top:4px;display:block}
+.empty{text-align:center;padding:60px 20px;color:var(--text-3)}
+
+/* ========== AVATAR PICKER ========== */
+.avatar-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:10px;margin-top:8px}
+.avatar-opt{
+  width:60px;height:60px;border-radius:50%;cursor:pointer;border:3px solid transparent;
+  background-size:cover;background-position:center;
+  display:flex;align-items:center;justify-content:center;font-size:28px;
+  background-color:var(--surface-2);
+}
+.avatar-opt.selected{border-color:var(--primary);box-shadow:0 0 0 3px rgba(99,102,241,.25)}
+
+/* ========== COLOR PICKER ========== */
+.color-grid{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.color-opt{width:32px;height:32px;border-radius:50%;cursor:pointer;border:3px solid transparent}
+.color-opt.selected{border-color:var(--text)}
+
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.spacer{flex:1}
+.muted{color:var(--text-3);font-size:.82rem}
+.divider{height:1px;background:var(--border);margin:18px 0}
+
+@media(max-width:900px){
+  .app{grid-template-columns:1fr}
+  .sidebar{position:fixed;left:-280px;width:260px;z-index:100;transition:left .3s}
+  .sidebar.open{left:0}
+  .main{padding:18px}
+}
+
+</style>
+</head>
+<body>
+
+<!-- ========================= AUTH ========================= -->
+<div class="auth-wrap" id="authScreen">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <div class="auth-logo">CW</div>
+      <div class="auth-brand-text">Chile Web Desing<small>ChatBots SaaS</small></div>
+    </div>
+    <h2 class="auth-title" id="authTitle">Bienvenido de vuelta</h2>
+    <p class="auth-sub" id="authSub">Accede a tu panel para gestionar tus chatbots con IA</p>
+
+    <div class="auth-tabs">
+      <div class="auth-tab active" data-mode="login" onclick="switchAuth('login')">Iniciar sesión</div>
+      <div class="auth-tab" data-mode="register" onclick="switchAuth('register')">Crear cuenta</div>
+    </div>
+
+    <div class="alert alert-error" id="authError"></div>
+    <div class="alert alert-success" id="authOk"></div>
+
+    <div class="field" id="nameField" style="display:none">
+      <label>Nombre completo</label>
+      <input class="input" id="regName" placeholder="Tu nombre"/>
+    </div>
+    <div class="field">
+      <label>Correo electrónico</label>
+      <input class="input" id="email" type="email" placeholder="tucorreo@ejemplo.com"/>
+    </div>
+    <div class="field">
+      <label>Contraseña</label>
+      <input class="input" id="password" type="password" placeholder="••••••••"/>
+    </div>
+    <button class="btn btn-primary btn-block" id="authBtn" onclick="doAuth()">Entrar al panel</button>
+    <p class="muted" style="margin-top:14px;text-align:center;font-size:.78rem">
+      Superadmin inicial: <strong>administrador@gmail.com</strong>
+    </p>
+  </div>
+</div>
+
+<!-- ========================= APP ========================= -->
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-brand">
+      <div class="auth-logo">CW</div>
+      <div class="side-brand-text">Chile Web Desing<small>ChatBots</small></div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Principal</div>
+      <div class="nav-item active" data-view="dashboard" onclick="goView('dashboard')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </div>
+      <div class="nav-item" data-view="bots" onclick="goView('bots')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg>
+        Mis Chatbots
+      </div>
+      <div class="nav-item" data-view="conversations" onclick="goView('conversations')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Conversaciones
+      </div>
+    </div>
+
+    <div class="nav-section" id="adminSection" style="display:none">
+      <div class="nav-label">Administración</div>
+      <div class="nav-item" data-view="users" onclick="goView('users')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Usuarios
+      </div>
+      <div class="nav-item" data-view="plans" onclick="goView('plans')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        Planes
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Cuenta</div>
+      <div class="nav-item" onclick="doLogout()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Cerrar sesión
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div class="topbar-title">
+        <h1 id="viewTitle">Dashboard</h1>
+        <p id="viewSub">Resumen de tu actividad</p>
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn" onclick="toggleTheme()" title="Tema">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <div class="user-chip">
+          <div class="user-avatar" id="userAvatar">U</div>
+          <div>
+            <div class="user-chip-name" id="userName">—</div>
+            <div class="user-chip-role" id="userRole">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="viewContainer"></div>
+  </main>
+</div>
+
+<!-- ========================= MODAL ========================= -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal lg" id="modalContent"></div>
+</div>
+
+<!-- ========================= FIREBASE ========================= -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+<script>
+/* ============ FIREBASE CONFIG ============ */
+const firebaseConfig = {
+  apiKey: "AIzaSyA5mN8NCzcFr0z3qsBW8Op93f8y3awfOC8",
+  authDomain: "chatbots-1c854.firebaseapp.com",
+  databaseURL: "https://chatbots-1c854-default-rtdb.firebaseio.com",
+  projectId: "chatbots-1c854",
+  storageBucket: "chatbots-1c854.firebasestorage.app",
+  messagingSenderId: "665920073179",
+  appId: "1:665920073179:web:9b5d95f330c76a70194bfe",
+  measurementId: "G-KZC7BTP0VE"
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+const OPENROUTER_KEY = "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";
+const SUPERADMIN_EMAIL = "administrador@gmail.com";
+
+/* ============ STATE ============ */
+let currentUser = null;
+let currentProfile = null;
+let currentView = 'dashboard';
+let cachedBots = [];
+let cachedConvs = [];
+let cachedUsers = [];
+let selectedConvId = null;
+
+const AVATARS = ['🤖','💬','🎯','⚡','🚀','💡','🎨','🛍️','📞','🏪','💎','🌟','🦾','🧠','✨','🎭'];
+const COLORS = ['#6366f1','#8b5cf6','#ec4899','#22d3ee','#10b981','#f59e0b','#ef4444','#0ea5e9','#14b8a6','#f97316'];
+
+/* ============ THEME ============ */
+function toggleTheme(){
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur === 'light' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('cw_theme', next);
+}
+(function(){const t=localStorage.getItem('cw_theme');if(t)document.documentElement.setAttribute('data-theme',t)})();
+
+/* ============ AUTH UI ============ */
+function switchAuth(mode){
+  document.querySelectorAll('.auth-tab').forEach(t=>t.classList.toggle('active',t.dataset.mode===mode));
+  document.getElementById('nameField').style.display = mode==='register'?'block':'none';
+  document.getElementById('authTitle').textContent = mode==='register'?'Crea tu cuenta':'Bienvenido de vuelta';
+  document.getElementById('authSub').textContent = mode==='register'?'Empieza a crear chatbots con IA en minutos':'Accede a tu panel para gestionar tus chatbots con IA';
+  document.getElementById('authBtn').textContent = mode==='register'?'Crear cuenta':'Entrar al panel';
+  document.getElementById('authBtn').dataset.mode = mode;
+}
+function showAlert(id,msg){const el=document.getElementById(id);el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),5000)}
+function authErr(e){
+  const map={
+    'auth/invalid-email':'Correo inválido',
+    'auth/user-not-found':'Usuario no encontrado',
+    'auth/wrong-password':'Contraseña incorrecta',
+    'auth/invalid-credential':'Credenciales inválidas',
+    'auth/email-already-in-use':'El correo ya está registrado',
+    'auth/weak-password':'Contraseña demasiado débil (mín 6)',
+    'auth/operation-not-allowed':'Habilita Email/Password en Firebase',
+    'auth/network-request-failed':'Error de red. Revisa tu conexión.',
+    'auth/unauthorized-domain':'Dominio no autorizado en Firebase',
+  };
+  return map[e.code] || e.message;
+}
+async function doAuth(){
+  const mode = document.getElementById('authBtn').dataset.mode || 'login';
+  const email = document.getElementById('email').value.trim();
+  const pass = document.getElementById('password').value;
+  if(!email||!pass) return showAlert('authError','Completa todos los campos');
+  try{
+    if(mode==='register'){
+      const name = document.getElementById('regName').value.trim() || email.split('@')[0];
+      const cred = await auth.createUserWithEmailAndPassword(email,pass);
+      const role = email.toLowerCase()===SUPERADMIN_EMAIL ? 'superadmin' : 'client';
+      await db.collection('users').doc(cred.user.uid).set({
+        uid:cred.user.uid,name,email,role,createdAt:Date.now(),plan:'free',status:'active'
+      });
+    } else {
+      await auth.signInWithEmailAndPassword(email,pass);
+    }
+  }catch(e){showAlert('authError',authErr(e))}
+}
+function doLogout(){auth.signOut()}
+
+auth.onAuthStateChanged(async user=>{
+  if(!user){
+    document.getElementById('authScreen').style.display='flex';
+    document.getElementById('app').classList.remove('active');
+    currentUser=null;currentProfile=null;return;
+  }
+  currentUser = user;
+  try{
+    let snap = await db.collection('users').doc(user.uid).get();
+    if(!snap.exists){
+      const role = user.email.toLowerCase()===SUPERADMIN_EMAIL?'superadmin':'client';
+      await db.collection('users').doc(user.uid).set({
+        uid:user.uid,name:user.email.split('@')[0],email:user.email,role,createdAt:Date.now(),plan:'free',status:'active'
+      });
+      snap = await db.collection('users').doc(user.uid).get();
+    }
+    currentProfile = snap.data();
+    // Auto-promote superadmin
+    if(user.email.toLowerCase()===SUPERADMIN_EMAIL && currentProfile.role!=='superadmin'){
+      await db.collection('users').doc(user.uid).update({role:'superadmin'});
+      currentProfile.role='superadmin';
+    }
+    enterApp();
+  }catch(e){
+    showAlert('authError','Error al cargar perfil: '+e.message+'. Verifica reglas de Firestore.');
+    auth.signOut();
+  }
+});
+
+function enterApp(){
+  document.getElementById('authScreen').style.display='none';
+  document.getElementById('app').classList.add('active');
+  document.getElementById('userName').textContent = currentProfile.name || currentProfile.email;
+  document.getElementById('userRole').textContent = currentProfile.role;
+  document.getElementById('userAvatar').textContent = (currentProfile.name||currentProfile.email||'U')[0].toUpperCase();
+  const isAdmin = ['superadmin','admin'].includes(currentProfile.role);
+  document.getElementById('adminSection').style.display = isAdmin?'block':'none';
+  goView('dashboard');
+}
+
+/* ============ NAV ============ */
+function goView(v){
+  currentView = v;
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.view===v));
+  const titles={dashboard:['Dashboard','Resumen de tu actividad'],bots:['Mis Chatbots','Crea y gestiona tus chatbots con IA'],conversations:['Conversaciones','Seguimiento de chats con filtros'],users:['Usuarios','Administración de cuentas'],plans:['Planes','Configura los planes SaaS']};
+  const t = titles[v]||['',''];
+  document.getElementById('viewTitle').textContent=t[0];
+  document.getElementById('viewSub').textContent=t[1];
+  if(v==='dashboard') renderDashboard();
+  if(v==='bots') renderBots();
+  if(v==='conversations') renderConversations();
+  if(v==='users') renderUsers();
+  if(v==='plans') renderPlans();
+}
+
+/* ============ DASHBOARD ============ */
+async function renderDashboard(){
+  const c = document.getElementById('viewContainer');
+  c.innerHTML = `<div class="stats" id="stats"></div>
+    <div class="card">
+      <div class="card-head"><div><h3>Actividad reciente</h3><p>Últimas conversaciones de tus chatbots</p></div></div>
+      <div id="recentConvs"><div class="empty">Cargando…</div></div>
+    </div>`;
+  const isAdmin = ['superadmin','admin'].includes(currentProfile.role);
+  const botsQ = isAdmin ? db.collection('chatbots') : db.collection('chatbots').where('ownerId','==',currentUser.uid);
+  const [botsSnap, convsSnap, usersSnap] = await Promise.all([
+    botsQ.get(),
+    db.collection('conversations').orderBy('updatedAt','desc').limit(50).get().catch(()=>({docs:[]})),
+    isAdmin ? db.collection('users').get() : Promise.resolve({docs:[]})
+  ]);
+  const bots = botsSnap.docs.map(d=>({id:d.id,...d.data()}));
+  const myBotIds = new Set(bots.map(b=>b.id));
+  const convs = convsSnap.docs.map(d=>({id:d.id,...d.data()})).filter(c=>isAdmin||myBotIds.has(c.botId));
+  const totalMsgs = convs.reduce((a,c)=>a+(c.messages?.length||0),0);
+  document.getElementById('stats').innerHTML = `
+    <div class="stat"><div class="stat-label">Chatbots activos</div><div class="stat-value">${bots.filter(b=>b.status!=='paused').length}</div><div class="stat-meta">${bots.length} totales</div></div>
+    <div class="stat"><div class="stat-label">Conversaciones</div><div class="stat-value">${convs.length}</div><div class="stat-meta">${totalMsgs} mensajes</div></div>
+    <div class="stat"><div class="stat-label">Mensajes (hoy)</div><div class="stat-value">${convs.filter(c=>Date.now()-(c.updatedAt||0)<86400000).length}</div><div class="stat-meta">últimas 24h</div></div>
+    ${isAdmin?`<div class="stat"><div class="stat-label">Usuarios</div><div class="stat-value">${usersSnap.docs.length}</div><div class="stat-meta">en plataforma</div></div>`:''}
+  `;
+  const recent = convs.slice(0,8);
+  document.getElementById('recentConvs').innerHTML = recent.length===0
+    ? `<div class="empty">Aún no hay conversaciones</div>`
+    : `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Bot</th><th>Visitante</th><th>Último mensaje</th><th>Mensajes</th><th>Fecha</th></tr></thead><tbody>${recent.map(c=>{
+        const bot=bots.find(b=>b.id===c.botId);
+        const last=c.messages?.[c.messages.length-1]?.text||'—';
+        return `<tr><td><strong>${bot?.name||'—'}</strong></td><td>${c.visitorName||'Anónimo'}</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${last}</td><td><span class="badge badge-primary">${c.messages?.length||0}</span></td><td class="muted">${fmtDate(c.updatedAt)}</td></tr>`;
+      }).join('')}</tbody></table></div>`;
+}
+
+/* ============ BOTS ============ */
+async function renderBots(){
+  const c = document.getElementById('viewContainer');
+  const isAdmin = ['superadmin','admin'].includes(currentProfile.role);
+  const q = isAdmin ? db.collection('chatbots') : db.collection('chatbots').where('ownerId','==',currentUser.uid);
+  const snap = await q.get();
+  cachedBots = snap.docs.map(d=>({id:d.id,...d.data()}));
+  c.innerHTML = `
+    <div class="card">
+      <div class="card-head">
+        <div><h3>Tus chatbots</h3><p>${cachedBots.length} bot${cachedBots.length!==1?'s':''} configurado${cachedBots.length!==1?'s':''}</p></div>
+        <button class="btn btn-primary" onclick="openBotModal()">+ Nuevo chatbot</button>
+      </div>
+      <div class="grid-3" id="botsGrid">
+        ${cachedBots.length===0?`<div class="empty" style="grid-column:1/-1">No tienes chatbots todavía. Crea el primero ✨</div>`:cachedBots.map(b=>`
+          <div class="card" style="margin:0;border:1px solid var(--border);background:var(--bg-2)">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+              <div style="width:48px;height:48px;border-radius:12px;background:${b.color||'#6366f1'};display:flex;align-items:center;justify-content:center;font-size:24px">${b.avatar||'🤖'}</div>
+              <div style="flex:1;min-width:0">
+                <h4 style="font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${b.name}</h4>
+                <p class="muted" style="font-size:.75rem">${b.position||'right'} · ${b.status||'active'}</p>
+              </div>
+            </div>
+            <p class="muted" style="font-size:.8rem;margin-bottom:12px;min-height:36px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${b.description||'Sin descripción'}</p>
+            <div class="row" style="gap:6px">
+              <button class="btn btn-sm" onclick="openBotModal('${b.id}')">Editar</button>
+              <button class="btn btn-sm" onclick="openEmbedModal('${b.id}')">Script</button>
+              <button class="btn btn-sm" onclick="testBot('${b.id}')">Probar</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteBot('${b.id}')">×</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>`;
+}
+
+function openBotModal(id){
+  const bot = id ? cachedBots.find(b=>b.id===id) : {name:'',description:'',masterPrompt:'',context:'',welcome:'¡Hola! ¿En qué puedo ayudarte?',offline:'Estamos fuera de horario',color:'#6366f1',avatar:'🤖',position:'right',status:'active',customCss:'',customHtml:'',avatarUrl:''};
+  const isNew = !id;
+  showModal(`
+    <div class="modal-head">
+      <div><h3>${isNew?'Nuevo chatbot':'Editar chatbot'}</h3><p>Configura tu asistente con IA (OpenRouter)</p></div>
+      <button class="close-x" onclick="closeModal()">✕</button>
+    </div>
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(event,'tab-basic')">General</div>
+      <div class="tab" onclick="switchTab(event,'tab-ai')">IA & Prompts</div>
+      <div class="tab" onclick="switchTab(event,'tab-design')">Diseño</div>
+      <div class="tab" onclick="switchTab(event,'tab-custom')">CSS/HTML</div>
+    </div>
+    <div id="tab-basic">
+      <div class="grid-2">
+        <div class="field"><label>Nombre del bot</label><input class="input" id="b_name" value="${esc(bot.name)}"/></div>
+        <div class="field"><label>Estado</label><select class="input" id="b_status"><option value="active" ${bot.status==='active'?'selected':''}>Activo</option><option value="paused" ${bot.status==='paused'?'selected':''}>Pausado</option></select></div>
+      </div>
+      <div class="field"><label>Descripción</label><input class="input" id="b_desc" value="${esc(bot.description)}"/></div>
+      <div class="grid-2">
+        <div class="field"><label>Mensaje de bienvenida</label><input class="input" id="b_welcome" value="${esc(bot.welcome)}"/></div>
+        <div class="field"><label>Mensaje fuera de horario</label><input class="input" id="b_offline" value="${esc(bot.offline)}"/></div>
+      </div>
+    </div>
+    <div id="tab-ai" style="display:none">
+      <div class="field"><label>Modelo de IA</label>
+        <select class="input" id="b_model">
+          <option value="meta-llama/llama-3.1-8b-instruct:free" ${(bot.model||'meta-llama/llama-3.1-8b-instruct:free')==='meta-llama/llama-3.1-8b-instruct:free'?'selected':''}>Llama 3.1 8B (Gratis)</option>
+          <option value="meta-llama/llama-3.3-70b-instruct:free" ${bot.model==='meta-llama/llama-3.3-70b-instruct:free'?'selected':''}>Llama 3.3 70B (Gratis)</option>
+          <option value="openai/gpt-4o-mini" ${bot.model==='openai/gpt-4o-mini'?'selected':''}>GPT-4o Mini (Pago)</option>
+          <option value="openai/gpt-4o" ${bot.model==='openai/gpt-4o'?'selected':''}>GPT-4o (Pago)</option>
+          <option value="anthropic/claude-haiku" ${bot.model==='anthropic/claude-haiku'?'selected':''}>Claude Haiku (Pago)</option>
+          <option value="google/gemini-flash-1.5" ${bot.model==='google/gemini-flash-1.5'?'selected':''}>Gemini Flash 1.5 (Pago)</option>
+        </select>
+      </div>
+      <div class="field"><label>Prompt maestro (instrucciones de IA)</label><textarea class="input" id="b_prompt" rows="5" placeholder="Eres un asistente experto en...">${esc(bot.masterPrompt)}</textarea></div>
+      <div class="field"><label>Contexto del negocio (productos, servicios, horarios…)</label><textarea class="input" id="b_context" rows="6">${esc(bot.context)}</textarea></div>
+    </div>
+    <div id="tab-design" style="display:none">
+      <div class="field"><label>Posición del widget</label>
+        <select class="input" id="b_position"><option value="right" ${bot.position==='right'?'selected':''}>Inferior derecha</option><option value="left" ${bot.position==='left'?'selected':''}>Inferior izquierda</option></select>
+      </div>
+      <div class="field"><label>Color principal</label>
+        <div class="color-grid">${COLORS.map(c=>`<div class="color-opt ${bot.color===c?'selected':''}" style="background:${c}" data-color="${c}" onclick="pickColor(this)"></div>`).join('')}</div>
+        <input type="hidden" id="b_color" value="${bot.color||'#6366f1'}"/>
+      </div>
+      <div class="field"><label>Avatar (emoji)</label>
+        <div class="avatar-grid">${AVATARS.map(a=>`<div class="avatar-opt ${bot.avatar===a?'selected':''}" data-av="${a}" onclick="pickAvatar(this)">${a}</div>`).join('')}</div>
+        <input type="hidden" id="b_avatar" value="${bot.avatar||'🤖'}"/>
+      </div>
+      <div class="field"><label>Avatar URL (imagen personalizada, opcional)</label>
+        <input class="input" id="b_avatarUrl" value="${esc(bot.avatarUrl||'')}" placeholder="https://tudominio.com/avatar.png"/>
+        <p class="muted" style="margin-top:4px">Si pones una URL, reemplaza al emoji.</p>
+      </div>
+    </div>
+    <div id="tab-custom" style="display:none">
+      <div class="field"><label>CSS adicional (se inyecta en el widget)</label>
+        <textarea class="input" id="b_css" rows="6" placeholder=".cwd-bubble{box-shadow:0 0 30px gold !important}" style="font-family:var(--font-mono);font-size:12px">${esc(bot.customCss||'')}</textarea>
+      </div>
+      <div class="field"><label>HTML adicional (debajo del header del chat)</label>
+        <textarea class="input" id="b_html" rows="5" placeholder="<div>Promo: 20% OFF hoy</div>" style="font-family:var(--font-mono);font-size:12px">${esc(bot.customHtml||'')}</textarea>
+      </div>
+      <p class="muted">Estos campos se inyectan en el script embebible para personalizar la apariencia del widget en el sitio del cliente.</p>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeModal()">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveBot('${id||''}')">${isNew?'Crear chatbot':'Guardar cambios'}</button>
+    </div>
+  `);
+}
+
+function pickColor(el){document.querySelectorAll('.color-opt').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');document.getElementById('b_color').value=el.dataset.color}
+function pickAvatar(el){document.querySelectorAll('.avatar-opt').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');document.getElementById('b_avatar').value=el.dataset.av}
+function switchTab(ev,id){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));ev.target.classList.add('active');['tab-basic','tab-ai','tab-design','tab-custom'].forEach(x=>document.getElementById(x).style.display=x===id?'block':'none')}
+
+async function saveBot(id){
+  const data = {
+    name:val('b_name'),description:val('b_desc'),
+    model:val('b_model'),
+    masterPrompt:val('b_prompt'),context:val('b_context'),
+    welcome:val('b_welcome'),offline:val('b_offline'),
+    color:val('b_color'),avatar:val('b_avatar'),avatarUrl:val('b_avatarUrl'),
+    position:val('b_position'),status:val('b_status'),
+    customCss:val('b_css'),customHtml:val('b_html'),
+    ownerId:currentUser.uid,updatedAt:Date.now()
+  };
+  if(!data.name) return alert('El nombre es obligatorio');
+  if(id){await db.collection('chatbots').doc(id).update(data)}
+  else{data.createdAt=Date.now();await db.collection('chatbots').add(data)}
+  closeModal();renderBots();
+}
+async function deleteBot(id){if(!confirm('¿Eliminar este chatbot?'))return;await db.collection('chatbots').doc(id).delete();renderBots()}
+
+/* ============ EMBED SCRIPT ============ */
+function openEmbedModal(id){
+  const bot = cachedBots.find(b=>b.id===id);
+  const origin = location.origin;
+  const script = `<!-- Chile Web Desing ChatBot -->
+<script>
+(function(){
+  var BOT_ID="${id}";
+  var API_KEY="${OPENROUTER_KEY}";
+  var FB={apiKey:"${firebaseConfig.apiKey}",authDomain:"${firebaseConfig.authDomain}",projectId:"${firebaseConfig.projectId}"};
+  function load(src,cb){var s=document.createElement('script');s.src=src;s.onload=cb;document.head.appendChild(s)}
+  load('https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js',function(){
+    load('https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js',function(){
+      firebase.initializeApp(FB);
+      firebase.firestore().collection('chatbots').doc(BOT_ID).get().then(function(d){
+        if(!d.exists)return;var b=d.data();if(b.status==='paused')return;
+        window.CWD_BOT=b;window.CWD_BOT_ID=BOT_ID;window.CWD_API_KEY=API_KEY;
+        renderWidget(b);
+      });
+    });
+  });
+  function renderWidget(b){
+    var pos=b.position==='left'?'left:24px':'right:24px';
+    var avatar=b.avatarUrl?'<img src="'+b.avatarUrl+'" style="width:100%;height:100%;border-radius:50%;object-fit:cover"/>':b.avatar||'🤖';
+    var css='.cwd-bubble{position:fixed;bottom:24px;'+pos+';width:60px;height:60px;border-radius:50%;background:'+b.color+';color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.3);z-index:99998;border:none;transition:transform .2s}'
+      +'.cwd-bubble:hover{transform:scale(1.08)}'
+      +'.cwd-box{position:fixed;bottom:96px;'+pos+';width:360px;height:520px;max-height:80vh;background:#fff;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.3);display:none;flex-direction:column;overflow:hidden;z-index:99999;font-family:-apple-system,Inter,sans-serif}'
+      +'.cwd-box.open{display:flex}'
+      +'.cwd-head{background:'+b.color+';color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}'
+      +'.cwd-av{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:18px;overflow:hidden}'
+      +'.cwd-name{font-weight:600;font-size:14px}.cwd-st{font-size:11px;opacity:.85}'
+      +'.cwd-x{margin-left:auto;background:none;border:none;color:#fff;cursor:pointer;font-size:20px}'
+      +'.cwd-msgs{flex:1;overflow-y:auto;padding:14px;background:#f6f7fb;display:flex;flex-direction:column;gap:8px}'
+      +'.cwd-m{max-width:80%;padding:9px 13px;border-radius:14px;font-size:13.5px;line-height:1.45}'
+      +'.cwd-mu{align-self:flex-end;background:'+b.color+';color:#fff;border-bottom-right-radius:4px}'
+      +'.cwd-mb{align-self:flex-start;background:#fff;color:#222;border-bottom-left-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.08)}'
+      +'.cwd-foot{padding:10px;border-top:1px solid #eee;display:flex;gap:6px;background:#fff}'
+      +'.cwd-in{flex:1;padding:9px 12px;border:1px solid #ddd;border-radius:20px;outline:none;font-size:13px}'
+      +'.cwd-send{background:'+b.color+';color:#fff;border:none;border-radius:50%;width:36px;height:36px;cursor:pointer}';
+    var styleEl=document.createElement('style');styleEl.textContent=css+(b.customCss||'');document.head.appendChild(styleEl);
+    var btn=document.createElement('button');btn.className='cwd-bubble';btn.innerHTML='💬';document.body.appendChild(btn);
+    var box=document.createElement('div');box.className='cwd-box';
+    box.innerHTML='<div class="cwd-head"><div class="cwd-av">'+avatar+'</div><div><div class="cwd-name">'+b.name+'</div><div class="cwd-st">● En línea</div></div><button class="cwd-x">×</button></div>'
+      +(b.customHtml||'')
+      +'<div class="cwd-msgs" id="cwdMsgs"></div>'
+      +'<div class="cwd-foot"><input class="cwd-in" id="cwdIn" placeholder="Escribe un mensaje..."/><button class="cwd-send" id="cwdSend">→</button></div>';
+    document.body.appendChild(box);
+    var msgs=[],convId=null,visitorId=localStorage.getItem('cwd_v')||(localStorage.setItem('cwd_v','v_'+Date.now()+Math.random().toString(36).slice(2,8)),localStorage.getItem('cwd_v'));
+    function add(role,text){msgs.push({role:role,text:text,t:Date.now()});var el=document.getElementById('cwdMsgs');var d=document.createElement('div');d.className='cwd-m '+(role==='user'?'cwd-mu':'cwd-mb');d.textContent=text;el.appendChild(d);el.scrollTop=el.scrollHeight}
+    add('bot',b.welcome||'¡Hola!');
+    btn.onclick=function(){box.classList.toggle('open')};
+    box.querySelector('.cwd-x').onclick=function(){box.classList.remove('open')};
+    async function send(){
+      var inp=document.getElementById('cwdIn');var t=inp.value.trim();if(!t)return;inp.value='';add('user',t);
+      var typ=document.createElement('div');typ.className='cwd-m cwd-mb';typ.textContent='Escribiendo...';typ.id='cwdTyp';document.getElementById('cwdMsgs').appendChild(typ);
+      try{
+        var sys=(b.masterPrompt||'')+'\n\nContexto:\n'+(b.context||'');
+        var hist=msgs.slice(-10).map(function(m){return{role:m.role==='user'?'user':'assistant',content:m.text}});
+        hist.unshift({role:'system',content:sys});
+        var r=await fetch('https://openrouter.ai/api/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+API_KEY,'HTTP-Referer':'https://chilewebdesing.cl','X-Title':'Chile Web Desing ChatBots'},body:JSON.stringify({model:b.model||'meta-llama/llama-3.1-8b-instruct:free',messages:hist})});
+        var j=await r.json();
+        console.log('[CWD Bot] OpenRouter response:', JSON.stringify(j));
+        var ans=(j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||(j.error&&('Error: '+j.error.message))||'Lo siento, no pude responder.';
+        document.getElementById('cwdTyp').remove();add('bot',ans);
+        // Save conversation
+        var data={botId:BOT_ID,visitorId:visitorId,visitorName:'Visitante',messages:msgs,updatedAt:Date.now(),createdAt:msgs[0].t};
+        if(convId){firebase.firestore().collection('conversations').doc(convId).set(data,{merge:true})}
+        else{firebase.firestore().collection('conversations').add(data).then(function(d){convId=d.id})}
+      }catch(e){document.getElementById('cwdTyp').remove();add('bot','Error: '+e.message)}
+    }
+    document.getElementById('cwdSend').onclick=send;
+    document.getElementById('cwdIn').addEventListener('keydown',function(e){if(e.key==='Enter')send()});
+  }
+})();
+<\/script>`;
+  window._embedScript = script;
+  window._embedBotId = id;
+
+  showModal(`
+    <div class="modal-head">
+      <div><h3>Script embebible — ${esc(bot.name)}</h3><p>Copia el script o visualiza el widget en tu página</p></div>
+      <button class="close-x" onclick="closeModal()">✕</button>
+    </div>
+    <div class="tabs" style="margin-bottom:0">
+      <div class="tab active" onclick="embedTab(event,'etab-script')">📄 Script</div>
+      <div class="tab" onclick="embedTab(event,'etab-url')">🌐 Vista previa URL</div>
+      <div class="tab" onclick="embedTab(event,'etab-upload')">📁 Vista previa archivo</div>
+    </div>
+
+    <div id="etab-script" style="margin-top:14px">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+        <span class="badge badge-success">● Listo</span>
+        <span class="muted" style="flex:1;font-size:.8rem">Pega este código antes de &lt;/body&gt; en tu sitio</span>
+        <button class="btn btn-sm btn-primary" onclick="copyCode()">📋 Copiar script</button>
+      </div>
+      <pre class="code" id="embedCode" style="max-height:380px">${esc(script)}</pre>
+    </div>
+
+    <div id="etab-url" style="display:none;margin-top:14px">
+      <div style="margin-bottom:12px">
+        <label style="font-size:.8rem;font-weight:600;color:var(--text-2);display:block;margin-bottom:6px">URL de tu página web</label>
+        <div style="display:flex;gap:8px">
+          <input class="input" id="previewUrl" placeholder="https://tudominio.cl" style="flex:1"/>
+          <button class="btn btn-primary" onclick="loadUrlPreview()">Cargar →</button>
+        </div>
+        <p class="muted" style="margin-top:6px;font-size:.75rem">⚠️ Algunas páginas bloquean iframes. En ese caso usa la pestaña de archivo.</p>
+      </div>
+      <div style="position:relative;border:1px solid var(--border);border-radius:12px;overflow:hidden;height:440px;display:flex;align-items:center;justify-content:center;background:var(--bg-2)">
+        <div id="urlPreviewPlaceholder" style="text-align:center;color:var(--text-3)">
+          <div style="font-size:3rem;margin-bottom:8px">🌐</div>
+          <div>Ingresa una URL y presiona Cargar</div>
+        </div>
+        <iframe id="urlPreviewFrame" style="display:none;width:100%;height:100%;border:none" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+      </div>
+    </div>
+
+    <div id="etab-upload" style="display:none;margin-top:14px">
+      <div style="margin-bottom:12px">
+        <label style="font-size:.8rem;font-weight:600;color:var(--text-2);display:block;margin-bottom:6px">Sube tu archivo HTML</label>
+        <div style="display:flex;gap:8px;align-items:center">
+          <label style="cursor:pointer">
+            <input type="file" id="htmlFileInput" accept=".html,.htm" style="display:none" onchange="loadFilePreview(this)"/>
+            <span class="btn btn-primary">📁 Seleccionar archivo HTML</span>
+          </label>
+          <span id="htmlFileName" class="muted" style="font-size:.85rem">Ningún archivo seleccionado</span>
+        </div>
+        <p class="muted" style="margin-top:6px;font-size:.75rem">El widget del chatbot se inyectará sobre tu página para ver cómo quedaría.</p>
+      </div>
+      <div style="border:1px solid var(--border);border-radius:12px;overflow:hidden;height:440px;display:flex;align-items:center;justify-content:center;background:var(--bg-2)">
+        <div id="filePreviewPlaceholder" style="text-align:center;color:var(--text-3)">
+          <div style="font-size:3rem;margin-bottom:8px">📁</div>
+          <div>Selecciona un archivo HTML para previsualizar</div>
+        </div>
+        <iframe id="filePreviewFrame" style="display:none;width:100%;height:100%;border:none"></iframe>
+      </div>
+    </div>
+
+    <div class="modal-foot"><button class="btn" onclick="closeModal()">Cerrar</button></div>
+  `);
+}
+/* ============ EMBED TABS & PREVIEW ============ */
+function embedTab(ev, id){
+  ['etab-script','etab-url','etab-upload'].forEach(x=>{
+    const el = document.getElementById(x);
+    if(el) el.style.display = x===id ? 'block' : 'none';
+  });
+  if(ev){
+    document.querySelectorAll('#embedTabs .tab').forEach(t=>t.classList.remove('active'));
+    ev.target.classList.add('active');
+  }
+}
+
+function loadUrlPreview(){
+  const url = document.getElementById('previewUrl').value.trim();
+  if(!url) return alert('Ingresa una URL válida');
+  const frame = document.getElementById('urlPreviewFrame');
+  const placeholder = document.getElementById('urlPreviewPlaceholder');
+  placeholder.style.display = 'none';
+  frame.style.display = 'block';
+  frame.onload = function(){
+    try{
+      // inject script into iframe
+      const doc = frame.contentDocument || frame.contentWindow.document;
+      const s = doc.createElement('script');
+      s.textContent = window._embedScript.replace(/<\/?script[^>]*>/gi,'');
+      doc.body.appendChild(s);
+    } catch(e){
+      // Cross-origin blocked
+      frame.style.display = 'none';
+      placeholder.innerHTML = '<div style="font-size:2.5rem;margin-bottom:8px">🚫</div><div style="font-weight:600;margin-bottom:6px">Esta página bloquea la vista previa</div><div style="font-size:.85rem;color:var(--text-3)">Usa la pestaña "Vista previa archivo"</div>';
+      placeholder.style.display = 'block';
+    }
+  };
+  frame.src = url;
+}
+
+function loadFilePreview(input){
+  const file = input.files[0];
+  if(!file) return;
+  document.getElementById('htmlFileName').textContent = file.name;
+  const reader = new FileReader();
+  reader.onload = function(e){
+    let html = e.target.result;
+    // Inject the widget script before </body>
+    const widgetScript = `<script>
+${window._embedScript.replace(/<\/?script[^>]*>/gi,'')}
+<\/script>`;
+    if(html.includes('</body>')){
+      html = html.replace('</body>', widgetScript + '</body>');
+    } else {
+      html += widgetScript;
+    }
+    const blob = new Blob([html], {type:'text/html'});
+    const blobUrl = URL.createObjectURL(blob);
+    const frame = document.getElementById('filePreviewFrame');
+    const placeholder = document.getElementById('filePreviewPlaceholder');
+    frame.src = blobUrl;
+    frame.style.display = 'block';
+    placeholder.style.display = 'none';
+  };
+  reader.readAsText(file);
+}
+
+function copyCode(){
+  const el = document.getElementById('embedCode');
+  const t = el.textContent;
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(t).then(()=>alert('¡Copiado!')).catch(()=>fallbackCopy(t));
+  } else { fallbackCopy(t); }
+}
+function fallbackCopy(text){
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0';
+  document.body.appendChild(ta);
+  ta.focus(); ta.select();
+  try{ document.execCommand('copy'); alert('¡Copiado!'); }
+  catch(e){ alert('Selecciona el texto manualmente y presiona Ctrl+C / Cmd+C'); }
+  document.body.removeChild(ta);
+}
+
+/* ============ TEST BOT (preview) ============ */
+function testBot(id){
+  const b = cachedBots.find(x=>x.id===id);
+  showModal(`
+    <div class="modal-head">
+      <div><h3>Probar: ${esc(b.name)}</h3><p>Conversación de prueba con OpenRouter</p></div>
+      <button class="close-x" onclick="closeModal()">✕</button>
+    </div>
+    <div style="height:400px;display:flex;flex-direction:column;background:var(--bg-2);border-radius:12px;overflow:hidden">
+      <div class="conv-msgs" id="testMsgs"></div>
+      <div style="padding:10px;border-top:1px solid var(--border);display:flex;gap:8px">
+        <input class="input" id="testIn" placeholder="Escribe un mensaje..." onkeydown="if(event.key==='Enter')testSend('${id}')"/>
+        <button class="btn btn-primary" onclick="testSend('${id}')">Enviar</button>
+      </div>
+    </div>
+  `);
+  window._testHist = [];
+  testAdd('bot', b.welcome);
+}
+function testAdd(role,text){
+  const el = document.getElementById('testMsgs');
+  const d = document.createElement('div');
+  d.className = 'msg '+(role==='user'?'msg-user':'msg-bot');
+  d.textContent = text;
+  el.appendChild(d);el.scrollTop = el.scrollHeight;
+  window._testHist.push({role,text});
+}
+async function testSend(id){
+  const b = cachedBots.find(x=>x.id===id);
+  const inp = document.getElementById('testIn');
+  const t = inp.value.trim();if(!t)return;inp.value='';testAdd('user',t);
+  try{
+    const sys = (b.masterPrompt||'')+'\n\nContexto:\n'+(b.context||'');
+    const hist = window._testHist.slice(-10).map(m=>({role:m.role==='user'?'user':'assistant',content:m.text}));
+    hist.unshift({role:'system',content:sys});
+    const r = await fetch('https://openrouter.ai/api/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+OPENROUTER_KEY,'HTTP-Referer':'https://chilewebdesing.cl','X-Title':'Chile Web Desing ChatBots'},body:JSON.stringify({model:'meta-llama/llama-3.1-8b-instruct:free',messages:hist})});
+    const j = await r.json();
+    console.log('[CWD Test] OpenRouter response:', JSON.stringify(j));
+    const ans = j.choices?.[0]?.message?.content || (j.error ? 'Error: '+j.error.message : 'Sin respuesta');
+    testAdd('bot',ans);
+  }catch(e){testAdd('bot','Error: '+e.message)}
+}
+
+/* ============ CONVERSATIONS / TRACKING ============ */
+async function renderConversations(){
+  const c = document.getElementById('viewContainer');
+  const isAdmin = ['superadmin','admin'].includes(currentProfile.role);
+  const botsQ = isAdmin ? db.collection('chatbots') : db.collection('chatbots').where('ownerId','==',currentUser.uid);
+  const [botsSnap, convsSnap] = await Promise.all([
+    botsQ.get(),
+    db.collection('conversations').orderBy('updatedAt','desc').limit(200).get().catch(()=>({docs:[]}))
+  ]);
+  cachedBots = botsSnap.docs.map(d=>({id:d.id,...d.data()}));
+  const myBotIds = new Set(cachedBots.map(b=>b.id));
+  cachedConvs = convsSnap.docs.map(d=>({id:d.id,...d.data()})).filter(x=>isAdmin||myBotIds.has(x.botId));
+
+  c.innerHTML = `
+    <div class="card">
+      <div class="card-head"><div><h3>Seguimiento de conversaciones</h3><p>${cachedConvs.length} conversaciones registradas</p></div></div>
+      <div class="filters">
+        <input class="input" id="fSearch" placeholder="🔍 Buscar mensaje..." oninput="filterConvs()"/>
+        <select class="input" id="fBot" onchange="filterConvs()">
+          <option value="">Todos los bots</option>
+          ${cachedBots.map(b=>`<option value="${b.id}">${esc(b.name)}</option>`).join('')}
+        </select>
+        <select class="input" id="fRange" onchange="filterConvs()">
+          <option value="all">Todo el tiempo</option>
+          <option value="1">Últimas 24h</option>
+          <option value="7">Últimos 7 días</option>
+          <option value="30">Últimos 30 días</option>
+        </select>
+        <span class="filter-pill active" data-len="all" onclick="setLenFilter('all')">Todas</span>
+        <span class="filter-pill" data-len="short" onclick="setLenFilter('short')">Cortas (≤3)</span>
+        <span class="filter-pill" data-len="long" onclick="setLenFilter('long')">Largas (≥10)</span>
+      </div>
+      <div class="conv-layout">
+        <div class="conv-list" id="convList"></div>
+        <div class="conv-detail" id="convDetail"><div class="empty" style="margin:auto">Selecciona una conversación</div></div>
+      </div>
+    </div>
+  `;
+  window._lenFilter='all';
+  filterConvs();
+}
+function setLenFilter(v){window._lenFilter=v;document.querySelectorAll('.filter-pill').forEach(p=>p.classList.toggle('active',p.dataset.len===v));filterConvs()}
+function filterConvs(){
+  const s = (document.getElementById('fSearch')?.value||'').toLowerCase();
+  const bid = document.getElementById('fBot')?.value||'';
+  const range = document.getElementById('fRange')?.value||'all';
+  const len = window._lenFilter||'all';
+  const now = Date.now();
+  let list = cachedConvs.filter(c=>{
+    if(bid && c.botId!==bid) return false;
+    if(range!=='all' && now-(c.updatedAt||0) > parseInt(range)*86400000) return false;
+    const n = c.messages?.length||0;
+    if(len==='short' && n>3) return false;
+    if(len==='long' && n<10) return false;
+    if(s){
+      const txt = (c.messages||[]).map(m=>m.text).join(' ').toLowerCase();
+      if(!txt.includes(s)) return false;
+    }
+    return true;
+  });
+  const html = list.length===0
+    ? `<div class="empty">No hay conversaciones</div>`
+    : list.map(c=>{
+        const bot = cachedBots.find(b=>b.id===c.botId);
+        const last = c.messages?.[c.messages.length-1]?.text || '—';
+        return `<div class="conv-item ${selectedConvId===c.id?'active':''}" onclick="selectConv('${c.id}')">
+          <div class="conv-item-head">
+            <div class="conv-item-title">${esc(c.visitorName||'Visitante')}</div>
+            <div class="conv-item-time">${fmtDate(c.updatedAt)}</div>
+          </div>
+          <div class="muted" style="font-size:.72rem;margin-bottom:4px">${esc(bot?.name||'—')} · ${c.messages?.length||0} msgs</div>
+          <div class="conv-item-preview">${esc(last)}</div>
+        </div>`;
+      }).join('');
+  document.getElementById('convList').innerHTML = html;
+}
+function selectConv(id){
+  selectedConvId = id;
+  const c = cachedConvs.find(x=>x.id===id);
+  const bot = cachedBots.find(b=>b.id===c.botId);
+  document.querySelectorAll('.conv-item').forEach(x=>x.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  document.getElementById('convDetail').innerHTML = `
+    <div class="conv-detail-head">
+      <div>
+        <div style="font-weight:700">${esc(c.visitorName||'Visitante')}</div>
+        <div class="muted" style="font-size:.75rem">${esc(bot?.name||'—')} · ID ${c.visitorId||'—'}</div>
+      </div>
+      <button class="btn btn-sm btn-danger" onclick="deleteConv('${id}')">Eliminar</button>
+    </div>
+    <div class="conv-msgs">
+      ${(c.messages||[]).map(m=>`<div class="msg ${m.role==='user'?'msg-user':'msg-bot'}">${esc(m.text)}<span class="msg-time">${fmtDate(m.t)}</span></div>`).join('')}
+    </div>
+  `;
+}
+async function deleteConv(id){if(!confirm('¿Eliminar conversación?'))return;await db.collection('conversations').doc(id).delete();cachedConvs=cachedConvs.filter(c=>c.id!==id);selectedConvId=null;document.getElementById('convDetail').innerHTML='<div class="empty" style="margin:auto">Selecciona una conversación</div>';filterConvs()}
+
+/* ============ USERS (admin) ============ */
+async function renderUsers(){
+  const snap = await db.collection('users').get();
+  cachedUsers = snap.docs.map(d=>({id:d.id,...d.data()}));
+  const c = document.getElementById('viewContainer');
+  c.innerHTML = `
+    <div class="card">
+      <div class="card-head"><div><h3>Usuarios (${cachedUsers.length})</h3><p>Gestión de cuentas y roles</p></div></div>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>Nombre</th><th>Email</th><th>Rol</th><th>Plan</th><th>Estado</th><th>Acciones</th></tr></thead>
+        <tbody>${cachedUsers.map(u=>`
+          <tr>
+            <td><strong>${esc(u.name||'—')}</strong></td>
+            <td>${esc(u.email)}</td>
+            <td><span class="badge badge-primary">${u.role}</span></td>
+            <td><span class="badge badge-muted">${u.plan||'free'}</span></td>
+            <td><span class="badge badge-${u.status==='active'?'success':'warning'}">${u.status||'active'}</span></td>
+            <td>
+              <select class="input" style="padding:4px 8px;font-size:12px;width:auto" onchange="changeRole('${u.id}',this.value)">
+                ${['superadmin','admin','seller','client'].map(r=>`<option ${u.role===r?'selected':''} value="${r}">${r}</option>`).join('')}
+              </select>
+            </td>
+          </tr>`).join('')}
+        </tbody></table></div>
+    </div>`;
+}
+async function changeRole(uid,role){await db.collection('users').doc(uid).update({role});renderUsers()}
+
+/* ============ PLANS ============ */
+async function renderPlans(){
+  const snap = await db.collection('plans').get().catch(()=>({docs:[]}));
+  const plans = snap.docs.length?snap.docs.map(d=>({id:d.id,...d.data()})):[
+    {id:'free',name:'Free',price:0,bots:1,messages:100},
+    {id:'pro',name:'Pro',price:29,bots:5,messages:5000},
+    {id:'business',name:'Business',price:99,bots:20,messages:50000},
+  ];
+  const c = document.getElementById('viewContainer');
+  c.innerHTML = `<div class="grid-3">${plans.map(p=>`
+    <div class="card" style="margin:0;text-align:center">
+      <h3 style="margin-bottom:6px">${esc(p.name)}</h3>
+      <div style="font-family:var(--font-display);font-size:2.2rem;font-weight:800;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent">$${p.price}<span style="font-size:.8rem;color:var(--text-3);-webkit-text-fill-color:var(--text-3)">/mes</span></div>
+      <div class="divider"></div>
+      <div style="text-align:left;font-size:.88rem;color:var(--text-2);line-height:2">
+        ✓ ${p.bots} chatbot${p.bots>1?'s':''}<br>
+        ✓ ${p.messages.toLocaleString()} mensajes/mes<br>
+        ✓ IA OpenRouter incluida<br>
+        ✓ Conversaciones ilimitadas
+      </div>
+    </div>`).join('')}</div>`;
+}
+
+/* ============ HELPERS ============ */
+function showModal(html){
+  const mc = document.getElementById('modalContent');
+  mc.innerHTML=html;
+  // Widen modal for embed visualizer
+  if(html.includes('etab-script')){
+    mc.style.maxWidth='960px';
+  } else {
+    mc.style.maxWidth='';
+  }
+  document.getElementById('modalBg').classList.add('show');
+}
+function closeModal(){document.getElementById('modalBg').classList.remove('show')}
+function val(id){return document.getElementById(id).value}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmtDate(t){if(!t)return'—';const d=new Date(t),now=new Date();const diff=now-d;if(diff<60000)return'ahora';if(diff<3600000)return Math.floor(diff/60000)+'m';if(diff<86400000)return Math.floor(diff/3600000)+'h';return d.toLocaleDateString('es',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}
+document.getElementById('modalBg').addEventListener('click',e=>{if(e.target.id==='modalBg')closeModal()});
+</script>
+</body>
+</html>
